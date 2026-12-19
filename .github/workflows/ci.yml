@@ -121,6 +121,7 @@ jobs:
             pnpm) pnpm install --frozen-lockfile ;;
             yarn) yarn install --frozen-lockfile ;;
             npm)  npm ci ;;
+            *) printf '%s\n' 'Unsupported package manager' >&2; exit 1 ;;
           esac
 
       - name: Shared pool raw-client guard
