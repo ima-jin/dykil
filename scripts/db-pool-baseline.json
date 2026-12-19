@@ -1,0 +1,22 @@
+{
+  "scripts/__tests__/import-legacy.test.ts": {
+    "constructions": 0,
+    "imports": 1
+  },
+  "scripts/__tests__/migrations-postgres.test.ts": {
+    "constructions": 2,
+    "imports": 1
+  },
+  "scripts/lib/import-legacy.ts": {
+    "constructions": 1,
+    "imports": 1
+  },
+  "scripts/lib/legacy-baseline.mjs": {
+    "constructions": 1,
+    "imports": 1
+  },
+  "scripts/lib/migrate-environment.mjs": {
+    "constructions": 1,
+    "imports": 1
+  }
+}

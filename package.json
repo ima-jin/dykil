@@ -18,7 +18,9 @@
     "migrate": "node scripts/migrate.mjs",
     "test:sql": "vitest run scripts/__tests__/migrations-postgres.test.ts",
     "deploy:dev": "scripts/deploy.sh dev",
-    "deploy:prod": "scripts/deploy.sh prod"
+    "deploy:prod": "scripts/deploy.sh prod",
+    "check:db-pools": "node scripts/ci-guard-db-pools.mjs",
+    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs"
   },
   "dependencies": {
     "@ima-jin/auth": "^0.8.15",
