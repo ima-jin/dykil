@@ -11,6 +11,7 @@
  * keystore re-authentication still rejects a misconfigured deploy.
  */
 import { bootstrapSigningIdentity } from '@/lib/auth/signing-identity';
+import { assertPoolAllocation } from './src/lib/db-pool';
 
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== 'nodejs') {
@@ -25,6 +26,7 @@ export async function register(): Promise<void> {
     );
   }
 
+  assertPoolAllocation();
   await bootstrapSigningIdentity();
   const { migrateEnvironment } = await import('./scripts/lib/migrate-environment.mjs');
   await migrateEnvironment(process.env);

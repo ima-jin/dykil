@@ -1,22 +1,27 @@
 {
   "scripts/__tests__/import-legacy.test.ts": {
     "constructions": 0,
-    "imports": 1
+    "imports": 1,
+    "reason": "Disposable-database migration integration test; never an application process pool."
   },
   "scripts/__tests__/migrations-postgres.test.ts": {
     "constructions": 2,
-    "imports": 1
+    "imports": 1,
+    "reason": "Disposable-database migration integration test; never an application process pool."
   },
   "scripts/lib/import-legacy.ts": {
     "constructions": 1,
-    "imports": 1
+    "imports": 1,
+    "reason": "Offline legacy-to-attestation data migration, vault-gated read-only source connection."
   },
   "scripts/lib/legacy-baseline.mjs": {
     "constructions": 1,
-    "imports": 1
+    "imports": 1,
+    "reason": "Read-only legacy data-migration baseline verifier, not a request-serving pool."
   },
   "scripts/lib/migrate-environment.mjs": {
     "constructions": 1,
-    "imports": 1
+    "imports": 1,
+    "reason": "One-shot schema/baseline migration client, closed by the migration runner; not a request-serving pool."
   }
 }

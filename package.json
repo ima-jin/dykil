@@ -20,20 +20,23 @@
     "deploy:dev": "scripts/deploy.sh dev",
     "deploy:prod": "scripts/deploy.sh prod",
     "check:db-pools": "node scripts/ci-guard-db-pools.mjs",
-    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs"
+    "test:db-pools": "node --test scripts/__tests__/ci-guard-db-pools.test.mjs",
+    "test:db-policy": "node --test scripts/__tests__/db-pool-policy.test.mjs",
+    "check:db-client-bundle": "node scripts/check-db-client-bundle.mjs"
   },
   "dependencies": {
-    "@ima-jin/auth": "^0.8.15",
+    "@ima-jin/auth": "^0.9.6",
     "@ima-jin/auth-client": "^0.8.24",
     "@ima-jin/config": "^0.8.15",
-    "@ima-jin/logger": "^0.8.15",
+    "@ima-jin/logger": "^0.9.6",
     "@ima-jin/ui": "^0.8.0",
     "next": "^15.5.24",
     "pg": "^8.13.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "survey-core": "^2.5.13",
-    "survey-react-ui": "^2.5.13"
+    "survey-react-ui": "^2.5.13",
+    "@ima-jin/db": "^0.9.6"
   },
   "devDependencies": {
     "@ima-jin/vault-core": "^0.8.24",
