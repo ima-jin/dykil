@@ -35,7 +35,7 @@
     "name": "NEXT_PUBLIC_APP_URL",
     "status": "required",
     "phase": "runtime",
-    "summary": "This app's public URL. Its HOST is the `aud` used to verify scoped app tokens — it must match a host in this app's registered tokenAudiences (operator-confirmed at registration, docs/REGISTRATION.md).",
+    "summary": "This app's public URL. Its HOST is the `aud` used to verify scoped app tokens \u2014 it must match a host in this app's registered tokenAudiences (operator-confirmed at registration, docs/REGISTRATION.md).",
     "dev": "https://dev-jin.imajin.ai/dykil",
     "prod": "https://jin.imajin.ai/dykil"
   },
@@ -43,7 +43,7 @@
     "name": "IMAJIN_APP_DID",
     "status": "required",
     "phase": "runtime",
-    "summary": "This app's own did:imajin:… from registration (docs/REGISTRATION.md); dev and prod each have their own. Required on every boot once a keystore exists. Not a secret.",
+    "summary": "This app's own did:imajin:\u2026 from registration (docs/REGISTRATION.md); dev and prod each have their own. Required on every boot once a keystore exists. Not a secret.",
     "dev": "did:imajin:<dev app DID>",
     "prod": "did:imajin:<prod app DID>"
   },
@@ -51,7 +51,7 @@
     "name": "IMAJIN_ENV",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Selects the kernel session cookie name in @ima-jin/config: `dev` → imajin_session_dev, anything else → imajin_session. MUST be `dev` on the dev instance (a production build is NODE_ENV=production, which does not imply dev); leave unset on prod.",
+    "summary": "Selects the kernel session cookie name in @ima-jin/config: `dev` \u2192 imajin_session_dev, anything else \u2192 imajin_session. MUST be `dev` on the dev instance (a production build is NODE_ENV=production, which does not imply dev); leave unset on prod.",
     "dev": "dev",
     "prod": "(unset)"
   },
@@ -68,7 +68,7 @@
     "status": "forbidden",
     "phase": "runtime",
     "secret": true,
-    "summary": "Removed. The app throws at boot if this is set — the signing key comes from loadAppSigningKey(), never from env.",
+    "summary": "Removed. The app throws at boot if this is set \u2014 the signing key comes from loadAppSigningKey(), never from env.",
     "dev": "(never set)",
     "prod": "(never set)"
   },
@@ -76,7 +76,7 @@
     "name": "DYKIL_RESPONSE_ATTESTATION_TYPE",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Attestation type a respondent-signed response is issued under (default `dykil/survey-response`). Must already be registered with the kernel (docs/REGISTRATION.md §5).",
+    "summary": "Attestation type a respondent-signed response is issued under (default `dykil/survey-response`). Must already be registered with the kernel (docs/REGISTRATION.md \u00a75).",
     "dev": "dykil/survey-response",
     "prod": "dykil/survey-response"
   },
@@ -158,7 +158,7 @@
     "name": "NEXT_PUBLIC_BASE_PATH",
     "status": "runtime-set",
     "phase": "build",
-    "summary": "Reverse-proxy path prefix (`/dykil`). Set by next.config.mjs at build time — not an env-file value. The Caddy route forwards the prefix intact.",
+    "summary": "Reverse-proxy path prefix (`/dykil`). Set by next.config.mjs at build time \u2014 not an env-file value. The Caddy route forwards the prefix intact.",
     "dev": "/dykil",
     "prod": "/dykil"
   },
@@ -222,7 +222,7 @@
     "name": "ENABLE_REQUEST_LOG",
     "status": "optional",
     "phase": "runtime",
-    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md — stdout only).",
+    "summary": "Logger request-log switch. Leave unset: this app wires no log sink (AGENTS.md \u2014 stdout only).",
     "dev": "(unset)",
     "prod": "(unset)"
   },
@@ -313,7 +313,7 @@
     "name": "NEXT_PUBLIC_IMAJIN_APP_ID",
     "status": "template-unused",
     "phase": "build",
-    "summary": "Listed in the app template (registry `app_…` id); no code in this repo reads it. Safe to omit.",
+    "summary": "Listed in the app template (registry `app_\u2026` id); no code in this repo reads it. Safe to omit.",
     "dev": "(optional)",
     "prod": "(optional)"
   },
@@ -348,5 +348,13 @@
     "summary": "Deprecated alias of REGISTRY_SERVICE_URL read by @ima-jin/config. Not used by dykil; leave unset.",
     "dev": "(unset)",
     "prod": "(unset)"
+  },
+  {
+    "name": "DB_POOL_MAX",
+    "status": "optional",
+    "phase": "runtime",
+    "summary": "Published shared DB policy: DB_POOL_MAX defaults to 1; this app rejects any allocation other than 1 before opening a runtime client.",
+    "dev": "1",
+    "prod": "1"
   }
 ]

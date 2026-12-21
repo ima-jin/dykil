@@ -149,3 +149,10 @@ Every Imajin app before the external integrators was first-party (same repo, sam
 extraction is the **external-integrator** test for dykil specifically: this run's finding (`FINDINGS.md`) is
 whether a real vertical survives being rebuilt on the primitives, or collapses into configuration — and, candidly,
 which specific kernel gaps currently block the "external" half of that test from being exercised end-to-end.
+
+## Shared database pool policy
+Request-time dykil behavior remains database-free; do not introduce an unused pool.
+The published `@ima-jin/db/client` parser (`^0.9.6`) validates `DB_POOL_MAX` at startup:
+default **1**, rejecting invalid values or allocations above one before migration/identity boot.
+Only documented one-shot schema/data-migration clients and disposable tests retain raw drivers;
+their existing vault gates, read-only legacy source and close/finally behavior are unchanged.
